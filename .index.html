@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eFOOTBALL ABDO 344 PRO - v2.0</title>
+    <style>
+        :root { --gold: #ffd700; --glass: rgba(0, 0, 0, 0.9); }
+        body { margin: 0; background: #000; overflow: hidden; font-family: 'Segoe UI', sans-serif; color: white; }
+        
+        /* شريط الأخبار العلوي - تحديث كل 3 ساعات */
+        #news-ticker { position: fixed; top: 0; width: 100%; background: #b30000; padding: 12px 0; z-index: 1000; border-bottom: 2px solid var(--gold); }
+        .ticker-move { display: inline-block; white-space: nowrap; animation: ticker 35s linear infinite; font-weight: bold; font-size: 18px; }
+        @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* الواجهة الرئيسية الاحترافية */
+        #main-pro-ui { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; background: radial-gradient(circle at center, #1a472a 0%, #000 100%); display: flex; justify-content: space-between; align-items: center; padding: 60px 40px; box-sizing: border-box; z-index: 500; }
+        .side-panel { width: 25%; height: 80vh; background: var(--glass); border: 1px solid var(--gold); border-radius: 20px; padding: 25px; overflow-y: auto; backdrop-filter: blur(20px); box-shadow: 0 0 20px rgba(255,215,0,0.1); }
+        .item-card { background: rgba(255,255,255,0.07); padding: 15px; border-radius: 12px; margin-bottom: 20px; border-right: 4px solid var(--gold); transition: 0.3s; }
+        .item-card:hover { background: rgba(255,215,0,0.1); transform: scale(1.02); }
+        
+        .play-btn { background: linear-gradient(45deg, var(--gold), #ffcc00); color: black; border: none; padding: 25px; font-size: 32px; font-weight: 900; border-radius: 60px; cursor: pointer; transition: 0.4s; width: 80%; box-shadow: 0 10px 40px rgba(255,215,0,0.4); }
+        .play-btn:hover { background: white; transform: scale(1.1); box-shadow: 0 15px 50px rgba(255,215,0,0.6); }
+
+        #scoreboard { position: fixed; top: 60px; left: 50%; transform: translateX(-50%); background: var(--glass); padding: 10px 50px; border-radius: 0 0 25px 25px; border: 2px solid var(--gold); display: none; z-index: 800; font-size: 24px; font-weight: bold; }
+        canvas { display: none; margin: 0 auto; background: #1a472a; border: 5px solid #2e7d32; cursor: none; }
+    </style>
+</head>
+<body>
+
+<div id="news-ticker">
+    <div class="ticker-move" id="live-news">
+        • جاري تحميل آخر أخبار الميركاتو والمباريات (تحديث تلقائي كل 3 ساعات) • بيلينجهام يقود الريال للفوز • ليفربول يعزز صدارته • ميسي يتألق في الدوري الأمريكي • 
+    </div>
+</div>
+
+<div id="main-pro-ui">
+    <div class="side-panel">
+        <h2 style="color: var(--gold); border-bottom: 2px solid var(--gold); padding-bottom: 10px;">📰 أخبار عاجلة</h2>
+        <div id="news-list">
+            <div class="item-card"><h4>صفقة الموسم</h4><p>تأكيدات بانتقال هالاند إلى الدوري الإسباني الموسم القادم.</p></div>
+            <div class="item-card"><h4>دوري الأبطال</h4><p>صدام مرتقب بين بايرن ميونخ وباريس سان جيرمان الليلة.</p></div>
+        </div>
+    </div>
+
+    <div style="width: 45%; text-align: center;">
+        <h1 style="font-size: 70px; color: var(--gold); text-shadow: 0 0 40px rgba(255,215,0,0.6); margin: 0;">ABDO 344 PRO</h1>
+        <p style="letter-spacing: 5px; color: #ccc; margin-bottom: 50px; font-weight: bold;">PREMIUM FOOTBALL EXPERIENCE</p>
+        <button class="play-btn" onclick="startGame()">انطلاق المباراة</button>
+        <div style="margin-top:30px; color:#aaa; font-size:14px; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px;">
+            🎮 التحكم: الأسهم للحركة | 1 تمرير | 2 تسديد | 3 تداخل دفاعي
+        </div>
+    </div>
+
+    <div class="side-panel">
+        <h2 style="color: var(--gold); border-bottom: 2px solid var(--gold); padding-bottom: 10px;">⏰ مباريات اليوم</h2>
+        <div class="item-card"><h4>الريال × برشلونة</h4><p>مباشر - 21:00 بتوقيت مكة</p></div>
+        <div class="item-card"><h4>السيتي × ليفربول</h4><p>مباشر - 18:30 بتوقيت مكة</p></div>
+        <div class="item-card"><h4>الأهلي × الزمالك</h4><p>مباشر - 20:00 بتوقيت مكة</p></div>
+    </div>
+</div>
+
+<div id="scoreboard">
+    REAL MADRID <span id="s1" style="color:var(--gold)">0</span> - <span id="s2">0</span> CPU
+</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<script>
